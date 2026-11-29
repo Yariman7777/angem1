@@ -32,9 +32,8 @@ int main() {
         std::cout << "2. Draw Triangle\n";
         std::cout << "3. Flood Fill\n";
         std::cout << "4. Scanline Fill\n";
-        std::cout << "5. Demo Leakage (clears grid)\n";
-        std::cout << "6. Save to PPM Image\n";
-        std::cout << "7. Clear Grid\n";
+        std::cout << "5. Save to PPM Image\n";
+        std::cout << "6. Clear Grid\n";
         std::cout << "0. Exit\n";
         std::cout << "Choice: ";
         std::cin >> choice;
@@ -48,10 +47,10 @@ int main() {
                 Point start = readPoint("Start point (x y): ", grid);
                 Point end = readPoint("End point (x y): ", grid);
                 
-                if (algoChoice == 1) {
-                    drawLineBresenham(grid, start, end);
-                } else {
+                if (algoChoice == 2) {
                     drawLineDDA(grid, start, end);
+                } else {
+                    drawLineBresenham(grid, start, end);
                 }
                 grid.print();
                 break;
@@ -84,7 +83,7 @@ int main() {
                 break;
             }
             case 4: {
-                std::cout << "Enter vertices of the polygon to fill mathematically:\n";
+                std::cout << "Enter vertices to fill (algorithm ignores boundaries, just math):\n";
                 std::vector<Point> vertices;
                 vertices.push_back(readPoint("Vertex 1 (x y): ", grid));
                 vertices.push_back(readPoint("Vertex 2 (x y): ", grid));
@@ -95,23 +94,11 @@ int main() {
                 break;
             }
             case 5: {
-                grid.clear();
-                std::cout << "Drawing a thin diagonal 'staircase'...\n";
-                for (int i = 0; i < 10; ++i) {
-                    grid.setPixel(i, i, BORDER_CHAR);
-                }
-                std::cout << "Running 8-connected flood fill from point (2, 5).\n";
-                std::cout << "Watch how it leaks through the diagonal!\n";
-                floodFill(grid, 2, 5, true); 
-                grid.print();
-                break;
-            }
-            case 6: {
                 grid.exportToPPM("output.ppm");
                 std::cout << "Saved to output.ppm\n";
                 break;
             }
-            case 7: {
+            case 6: {
                 grid.clear();
                 std::cout << "Grid cleared.\n";
                 break;
